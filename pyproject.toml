@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "molgpao"
+version = "1.1.0"
+description = "MolGPAO: Molecular Generative Pre-trained Autoregressive Octrees with Seamless Speculative Decoding"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = "LGPL-3.0-only"
+license-files = [
+    "LICENSE",
+    "licenses/GPL-3.0.txt",
+    "THIRD_PARTY_NOTICES.md",
+    "third_party/licenses/Uni-3DAR.txt",
+]
+keywords = [
+    "3d-molecular-generation",
+    "octree",
+    "autoregressive",
+    "speculative-decoding",
+    "drug-design",
+    "chemistry",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+authors = [
+    { name = "Shangqian Chen", email = "chenshangqian@dp.tech" },
+    { name = "Guojiang Zhao", email = "zhaogj@dp.tech" },
+    { name = "Zheng Cheng", email = "chengzheng@dp.tech" },
+    { name = "Jiankun Wang", email = "wangjiankun@dp.tech" },
+    { name = "Hongshuai Wang", email = "wanghongshuai@dp.tech" },
+    { name = "Zhifeng Gao", email = "gaozf@dp.tech" },
+    { name = "Linfeng Zhang", email = "zhanglf@dp.tech" },
+]
+dependencies = [
+    "numpy>=1.26.0,<2.0.0",
+    "scipy>=1.11.0",
+    "torch>=2.5.0",
+    "rdkit>=2022.9.5",
+    "safetensors>=0.4.0",
+    "lmdb>=1.4",
+    "numba>=0.59",
+    "tqdm>=4.66",
+]
+
+[project.scripts]
+molgpao = "molgpao.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ShangChien/molgpao"
+Repository = "https://github.com/ShangChien/molgpao"
+Issues = "https://github.com/ShangChien/molgpao/issues"
+Releases = "https://github.com/ShangChien/molgpao/releases"
+Paper = "https://arxiv.org/abs/2611.33985"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/molgpao",
+    "/tests",
+    "/README.md",
+    "/LICENSE",
+    "/licenses/GPL-3.0.txt",
+    "/THIRD_PARTY_NOTICES.md",
+    "/third_party",
+    "/pyproject.toml",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/molgpao"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
